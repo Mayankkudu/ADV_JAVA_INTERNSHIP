@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         version="6.0">
+
+    <display-name>MyApp</display-name>
+
+    <context-param>
+        <param-name>appName</param-name>
+        <param-value>Library Portal</param-value>
+    </context-param>
+
+    <servlet>
+        <servlet-name>xmlhello</servlet-name>
+
+        <servlet-class>XmlHelloServlet</servlet-class>
+
+        <init-param>
+            <param-name>greeting</param-name>
+            <param-value>Welcome Student!</param-value>
+        </init-param>
+
+        <load-on-startup>1</load-on-startup>
+
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>xmlhello</servlet-name>
+        <url-pattern>/xmlhello</url-pattern>
+    </servlet-mapping>
+
+    <welcome-file-list>
+        <welcome-file>index.html</welcome-file>
+    </welcome-file-list>
+
+    <error-page>
+        <error-code>404</error-code>
+        <location>/notfound.html</location>
+    </error-page>
+
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+
+</web-app>
