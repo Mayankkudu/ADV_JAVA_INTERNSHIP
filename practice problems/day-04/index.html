@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>my first j query project </title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+    <h1>Welcome to J query</h1>
+    <button id="btn">click me</button>
+
+    <script>
+        $(document).ready(function () {
+            $("#btn").click(function () {
+                $("h1").hide();
+            });
+        });
+    </script>
+</body>
+
+</html>

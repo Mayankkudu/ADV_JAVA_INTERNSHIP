@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>
+        Jquery selectors
+    </title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js">
+
+    </script>
+</head>
+
+<body>
+
+    <h2 id="heading"> helloo students </h2>
+    <p class="info">welcome to intership </p>
+    <button id="btn1">change heading</button>
+    <button id="btn2">change para</button>
+
+    <script>
+        $(function () {
+            $("#btn1").click(function () {
+                $("#heading").text("learning jquery");
+            });
+            $("#btn2").click(function () {
+                $(".info").css("color", "blue");
+            })
+        });
+    </script>
+</body>
+
+</html>

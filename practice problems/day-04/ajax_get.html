@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AJAX Example</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+    <h2>AJAX Data Loading</h2>
+
+    <button id="load">Load Data</button>
+
+    <div id="result"></div>
+
+    <script>
+
+        $(function () {
+
+            $("#load").click(function () {
+
+                $.get(
+
+                    "https://jsonplaceholder.typicode.com/users/1",
+
+                    function (data) {
+
+                        $("#result").html(
+                            $("<h3>").text(data.name)
+                        );
+
+                        $("#result").append(
+                            $("<p>").text("Email: " + data.email)
+                        );
+
+                    }
+
+                ).fail(function () {
+
+                    $("#result").text("Unable to load data.");
+
+                });
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

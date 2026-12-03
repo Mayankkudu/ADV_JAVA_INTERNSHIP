@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>jQuery Custom Animation</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+    <button id="move">Move Box</button>
+
+    <div id="box" style="background:rgb(255, 34, 0);
+                         width:100px;
+                         height:100px;
+                         position:relative;">
+    </div>
+
+    <script>
+
+        $(function () {
+
+            $("#move").click(function () {
+
+                $("#box").animate({
+
+                    left: "200px",
+
+                    width: "150px",
+
+                    height: "150px"
+
+                }, 1000);
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

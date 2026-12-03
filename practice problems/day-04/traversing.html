@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>DOM Traversing</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+    <div id="student">
+
+        <h2>Student List</h2>
+
+        <ul>
+            <li>Rahul</li>
+            <li id="second">Priya</li>
+            <li>Amit</li>
+        </ul>
+
+    </div>
+
+    <button id="parent">Find Parent</button>
+
+    <button id="siblings">Find Siblings</button>
+
+    <button id="children">Find Children</button>
+
+    <script>
+
+        $(function () {
+
+            $("#parent").click(function () {
+
+                $("#second").parent().css("border", "2px solid red");
+
+            });
+
+            $("#siblings").click(function () {
+
+                $("#second").siblings().css("color", "blue");
+
+            });
+
+            $("#children").click(function () {
+
+                $("#student").children("h2").css("color", "green");
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>jQuery AJAX Method</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+    <h2>Fetch User Details</h2>
+
+    <button id="load">Load Data</button>
+
+    <div id="result"></div>
+
+    <script>
+
+        $(function () {
+
+            $("#load").click(function () {
+
+                $.ajax({
+
+                    url: "https://jsonplaceholder.typicode.com/users/1",
+
+                    method: "GET",
+
+                    dataType: "json",
+
+                    success: function (response) {
+
+                        $("#result").text(response.name);
+
+                    },
+
+                    error: function () {
+
+                        $("#result").text("Error loading data");
+
+                    }
+
+                });
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

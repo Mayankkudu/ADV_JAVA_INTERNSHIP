@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>jQuery Sliding Effect</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+    <button id="btn">Show / Hide Details</button>
+
+    <div id="content">
+
+        <h3>Internship Training</h3>
+
+        <p>Learning jQuery with practical examples.</p>
+
+    </div>
+
+    <script>
+
+        $(function () {
+
+            $("#btn").click(function () {
+
+                $("#content").slideToggle(1000);
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
