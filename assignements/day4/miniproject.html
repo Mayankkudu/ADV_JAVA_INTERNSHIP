@@ -1,0 +1,117 @@
+!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Management Dashboard</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        input,
+        button {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        li {
+            padding: 10px;
+            background: #eeeeee;
+            margin: 5px;
+        }
+
+        .delete {
+            float: right;
+        }
+
+        #message {
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Student Management Dashboard</h2>
+
+    <form id="studentForm">
+
+        <input type="text" id="name" placeholder="Student Name">
+
+        <input type="text" id="email" placeholder="Student Email">
+
+        <button type="submit">Add Student</button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <button id="toggle">Show / Hide Students</button>
+
+    <h3>Student Records</h3>
+
+    <ul id="studentList"></ul>
+
+    <script>
+
+        $(function () {
+
+            $("#studentForm").submit(function (e) {
+
+                e.preventDefault();
+
+                let name = $("#name").val().trim();
+                let email = $("#email").val().trim();
+
+                let pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (name === "" || !pattern.test(email)) {
+
+                    $("#message").css("color", "red")
+                        .text("Enter valid student details");
+
+                    return;
+                }
+                let item = $("<li>");
+                $("<span>")
+                    .text(name + " - " + email)
+                    .appendTo(item);
+
+                $("<button>")
+                    .text("Delete")
+                    .addClass("delete")
+                    .appendTo(item);
+
+                $("#studentList").append(item);
+
+                $("#message").css("color", "green")
+                    .text("Student added successfully!");
+
+                $("#studentForm")[0].reset();
+
+            });
+
+            $("#studentList").on("click", ".delete", function () {
+
+                $(this).closest("li").fadeOut(500, function () {
+                    $(this).remove();
+                });
+
+            });
+            $("#toggle").click(function () {
+
+                $("#studentList").slideToggle(500);
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
