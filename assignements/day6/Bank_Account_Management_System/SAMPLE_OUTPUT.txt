@@ -1,0 +1,48 @@
+ILLUSTRATIVE SAMPLE OUTPUT – not a recorded live MySQL execution.
+Assumes newly created accounts with IDs 1 and 2 and opening balances 10000 and 5000.
+
+Database Connected Successfully! Database: bankdb
+
+===== Bank Account Management System =====
+1. Create New Account
+2. Deposit Money
+3. Withdraw Money
+4. Fund Transfer
+5. View Account Details
+6. View All Accounts
+7. Mini Statement
+8. Batch Create Accounts
+9. Exit
+Enter choice: 4
+Sender account ID: 1
+Receiver account ID: 2
+Transfer amount: 5000
+Fund transfer committed successfully!
+
+[Menu repeats]
+Enter choice: 4
+Sender account ID: 1
+Receiver account ID: 2
+Transfer amount: 6000
+Operation rejected: Insufficient balance or invalid account.
+
+[Menu repeats]
+Enter choice: 5
+Account ID: 1
+Account ID: 1
+Holder: Rahul
+Email: rahul.demo@example.com
+Balance: 5000.00
+Type: Savings
+Created date: (actual date)
+
+[Menu repeats]
+Enter choice: 7
+Account ID: 1
+txn_id | txn_type | amount  | txn_date              | description
+3      | DEBIT    | 5000.00 | (actual timestamp)    | Transfer to account 2
+1      | CREDIT   | 10000.00| (actual timestamp)    | Opening deposit
+
+[Menu repeats]
+Enter choice: 9
+Thank you for using the Bank Account Management System!

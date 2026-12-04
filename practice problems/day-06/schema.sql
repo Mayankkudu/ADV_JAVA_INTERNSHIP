@@ -1,0 +1,11 @@
+CREATE DATABASE IF NOT EXISTS jdbc_day6;
+USE jdbc_day6;
+CREATE TABLE IF NOT EXISTS dao_students (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    age INT NOT NULL,
+    course VARCHAR(50) NOT NULL,
+    marks DOUBLE NOT NULL
+) ENGINE = InnoDB;
+SELECT * FROM dao_students;
